@@ -7,7 +7,8 @@ plugins {
 android {
     namespace = "com.example.xedcard"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    // Pinned to the NDK installed locally (r30) instead of Flutter's default (r28).
+    ndkVersion = "30.0.16248370"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
