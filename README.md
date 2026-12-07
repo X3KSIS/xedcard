@@ -38,9 +38,9 @@ The public never reads database tables directly. Every table has Row Level Secur
 
 | Table | Purpose |
 |---|---|
-| `profiles` | One row per user (1:1 with `auth.users`), created automatically on sign-up |
+| `profiles` | One row per user (1:1 with `auth.users`), created automatically on sign-up. Name, title, bio, photo path and contact details (phone, WhatsApp, email, location) |
 | `cards` | A user's digital cards: unique `slug`, publish state, contact-exchange toggle, theme. Max 3 per user, enforced by trigger |
-| `link_types` | Lookup table of supported link kinds (WhatsApp, LinkedIn, website...) |
+| `link_types` | Lookup table of supported link kinds (website, LinkedIn, GitHub...), seeded by migration |
 | `card_links` | Links shown on a card, with ordering and visibility |
 
 ## Getting started
@@ -58,6 +58,8 @@ supabase start        # start local Supabase (needs Docker)
 supabase db reset     # apply migrations + seed.sql
 supabase test db      # run pgTAP tests
 ```
+
+`supabase db reset` loads `supabase/seed.sql`, which creates a demo account for local development: `demo@xedcard.test` / `password123`.
 
 ### Flutter app
 
