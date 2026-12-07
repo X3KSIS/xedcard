@@ -12,6 +12,35 @@ XedCard is a free platform for creating up to three digital business cards. Each
 
 _Coming soon._
 
+## Progress
+
+| # | Milestone | Status |
+|---|---|---|
+| 1 | Repo setup, first migrations (`profiles`, `cards`, `link_types`, `card_links`), RLS, 3-card trigger, pgTAP tests, CI | ✅ Done |
+| 2 | Flutter auth (sign up, verify email, log in, reset password) + profile with photo upload | 🚧 In progress: profile editor UI done |
+| 3 | Card CRUD, links, visibility, publish/unpublish | ⏳ Not started |
+| 4 | Astro public card page, `get_public_card`, Open Graph tags, vCard endpoint | ⏳ Not started |
+| 5 | Online + offline QR, WhatsApp card image, share flow, deploy MVP (web + APK) | ⏳ Not started |
+| 6 | Analytics events + dashboard | ⏳ Not started |
+| 7 | Contact exchange with consent, rate limiting, in-app notifications | ⏳ Not started |
+| 8 | Job-seeker mode | ⏳ Not started |
+| 9 | Verified work email credential + `/verify/{id}` | ⏳ Not started |
+| 10 | Email notifications, polish, Sentry, CI release pipeline | ⏳ Not started |
+
+### Done so far in step 2
+
+- Profile editor screen: name, title, location, bio, phone, WhatsApp and contact email, with validation that mirrors the database constraints.
+- Live card preview that updates as you type, with WhatsApp as the primary action. Side-by-side on desktop, stacked on phones.
+- Material 3 theme (light and dark) and ARB-based localisation; every UI string lives in `app/lib/l10n/app_en.arb`.
+- Unit tests for validation and widget tests for the screen, including phone and desktop layout checks.
+
+### Next up
+
+- Connect Supabase: auth screens and a profile repository behind Riverpod providers.
+- go_router with real web URLs.
+- Photo upload to the `avatars` storage bucket.
+- Before the first public APK: replace the placeholder application ID (`com.example.xedcard`) and set up a release signing key.
+
 ## Repository layout
 
 ```
@@ -71,9 +100,20 @@ flutter test
 flutter run -d chrome
 ```
 
+To build and install the Android APK on a connected phone:
+
+```bash
+flutter build apk --release
+flutter install --release
+```
+
+The Android build is pinned to NDK `30.0.16248370` (see `app/android/app/build.gradle.kts`). Install it with the Android SDK Manager if it is missing.
+
 ## Design decisions
 
 - **Lookup tables instead of Postgres enums.** Categories such as link types can be added with a data change instead of a schema migration, and they can carry metadata (labels, icons, sort order).
 - **Business rules live in the database.** The 3-card limit is a trigger, so no client (app, script or API call) can bypass it.
 - **No direct public table access.** Visitors read cards only through `security definer` functions, which keeps private fields private even if a policy is misconfigured.
 - **Not on the Play Store.** The Android app is shipped as a signed APK on GitHub Releases, with an in-app update check.
+- **Localisation from day one.** All UI text goes through ARB files, so Bemba and Nyanja can be added later without touching widget code.
+- **Validation mirrors the database.** The app checks the same rules as the `profiles` check constraints (lengths count Unicode code points, like Postgres `char_length`) so users see friendly errors, while the database stays the final authority.
