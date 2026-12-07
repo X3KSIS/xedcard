@@ -1,0 +1,51 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "XedCard",
+
+  "profileScreenTitle": "Your profile",
+  "profileSave": "Save",
+  "profileSaveNotConnected": "Looks good! Saving will be connected in the next step.",
+  "profileFixErrors": "Please fix the highlighted fields.",
+
+  "profilePhotoChange": "Change photo",
+  "profilePhotoComingSoon": "Photo upload is coming soon.",
+
+  "profileSectionAbout": "About you",
+  "profileSectionContact": "Contact details",
+  "profileSectionContactDescription": "You choose which of these appear on each card.",
+
+  "profileFullNameLabel": "Full name",
+  "profileFullNameHint": "e.g. Chanda Mwila",
+  "profileTitleLabel": "Professional title",
+  "profileTitleHint": "e.g. Junior Accountant",
+  "profileBioLabel": "Bio",
+  "profileBioHint": "A short introduction: what you do and what you're looking for.",
+  "profileLocationLabel": "Location",
+  "profileLocationHint": "e.g. Lusaka, Zambia",
+
+  "profilePhoneLabel": "Phone number",
+  "profilePhoneHelper": "International format, e.g. +260 97 123 4567",
+  "profileWhatsappLabel": "WhatsApp number",
+  "profileWhatsappSameAsPhone": "My WhatsApp number is the same as my phone number",
+  "profileContactEmailLabel": "Contact email",
+  "profileContactEmailHelper": "Shown on your cards. It can differ from your login email.",
+
+  "errorRequired": "This field is required.",
+  "errorTooLong": "Must be {max} characters or fewer.",
+  "@errorTooLong": {
+    "placeholders": {
+      "max": { "type": "int" }
+    }
+  },
+  "errorInvalidPhone": "Enter a number in international format, e.g. +260971234567.",
+  "errorInvalidEmail": "Enter a valid email address.",
+
+  "previewTitle": "Card preview",
+  "previewNamePlaceholder": "Your name",
+  "previewTitlePlaceholder": "Your professional title",
+  "previewWhatsapp": "Chat on WhatsApp",
+  "previewCall": "Call",
+  "previewEmail": "Email",
+  "previewNoContacts": "Add contact details to show buttons here."
+}
